@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lumina — A premium, modern weather experience with stunning glassmorphism and real-time forecasts.">
+    <title>Lumina • Weather</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="header glass">
+            <div class="logo">
+                <i class="fas fa-sun"></i>
+                <span>Lumina</span>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-bar glass">
+                    <i class="fas fa-search"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search any city or zip code..." 
+                        autocomplete="off"
+                        spellcheck="false">
+                    <button id="search-btn" class="search-button" aria-label="Search weather">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <button id="geolocation-btn" class="icon-btn glass" title="Use my current location" aria-label="Detect location">
+                    <i class="fas fa-location-dot"></i>
+                </button>
+                
+                <div class="unit-toggle glass">
+                    <button id="celsius-btn" class="unit-btn active">°C</button>
+                    <button id="fahrenheit-btn" class="unit-btn">°F</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- CURRENT WEATHER HERO -->
+            <div id="current-weather" class="current-weather glass">
+                <div class="current-left">
+                    <div id="city-name" class="city-name">—</div>
+                    <div id="date" class="date">—</div>
+                    
+                    <div class="temperature-container">
+                        <div id="temperature" class="temperature">0</div>
+                        <div id="temp-unit" class="temp-unit">°C</div>
+                    </div>
+                    
+                    <div id="weather-description" class="weather-description">—</div>
+                </div>
+                
+                <div class="current-right">
+                    <img id="weather-icon" src="" alt="Current weather icon" class="weather-icon">
+                </div>
+                
+                <!-- Weather metrics -->
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-temperature-half"></i>
+                        <div>
+                            <span class="detail-label">Feels like</span>
+                            <span id="feels-like" class="detail-value">—</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-droplet"></i>
+                        <div>
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value">—</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <div>
+                            <span class="detail-label">Wind speed</span>
+                            <span id="wind-speed" class="detail-value">—</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-eye"></i>
+                        <div>
+                            <span class="detail-label">Visibility</span>
+                            <span id="visibility" class="detail-value">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORECAST SECTION -->
+            <div class="forecast-section">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-day"></i>
+                    5‑Day Forecast
+                </h2>
+                <div id="forecast-container" class="forecast-grid">
+                    <!-- Dynamically populated by script.js -->
+                </div>
+            </div>
+        </main>
+
+        <!-- ERROR TOAST -->
+        <div id="error-message" class="error-toast hidden" role="alert"></div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="api-credit">
+                Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeather</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
